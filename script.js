@@ -1,8 +1,8 @@
 
 const defaults = {
-  gold: 2.5,
-  cash: 50000000,
-  price: 7850000,
+  gold: 0.9,
+  cash: 1715200,
+  price: 24795687,
   history: []
 };
 
