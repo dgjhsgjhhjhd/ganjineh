@@ -1,4 +1,5 @@
 
+
 const defaults = {
   gold: 0.9,
   cash: 1715200,
@@ -28,32 +29,38 @@ function save() {
 }
 
 function render() {
+  // موجودی طلا
   document.getElementById("goldBalance").textContent =
-    state.gold.toFixed(4) + " گرم";
+    state.gold.toFixed(1) + " گرم";
 
+  // موجودی کیف پول
   document.getElementById("cashBalance").textContent =
     format(state.cash) + " تومان";
 
   document.getElementById("walletValue").textContent =
     format(state.cash) + " تومان";
 
+  // ارزش دارایی فقط بر اساس طلا
   document.getElementById("assetValue").textContent =
-    format(state.gold * state.price + state.cash) + " تومان";
+    format(state.gold * state.price) + " تومان";
 
+  // قیمت هر گرم طلا
   document.getElementById("goldPrice").textContent =
     format(state.price) + " تومان";
 
   document.getElementById("adminPrice").value = state.price;
 
   const body = document.getElementById("historyBody");
-
   body.innerHTML = "";
 
   [...state.history].reverse().forEach(item => {
     const row = document.createElement("tr");
 
-    [item.type, item.amount + " گرم",
-      format(item.total) + " تومان", item.time
+    [
+      item.type,
+      item.amount + " گرم",
+      format(item.total) + " تومان",
+      item.time
     ].forEach(value => {
       const td = document.createElement("td");
       td.textContent = value;
@@ -176,6 +183,12 @@ function changePrice() {
 
   alert("قیمت نمایشی تغییر کرد.");
 }
+
+document.getElementById("amount")
+  .addEventListener("input", calculate);
+
+render();
+
 
 document.getElementById("amount")
   .addEventListener("input", calculate);
