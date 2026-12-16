@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گنجینه | طلای آنلاین</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">◆ گنجینه</div>
+  <nav>
+    <a href="#dashboard">داشبورد</a>
+    <a href="#trade">خرید و فروش</a>
+    <a href="#chart">نمودار قیمت</a>
+    <a href="#history">تراکنش‌ها</a>
+  </nav>
+  <button onclick="showAdmin()">مدیریت</button>
+</header>
+
+<main class="container">
+  <h1>به گنجینه خوش آمدید</h1>
+  <p class="muted">پلتفرم آزمایشی خرید و فروش آنلاین طلا</p>
+
+  <div class="notice">
+    این سایت نسخه آزمایشی است و معاملات واقعی انجام نمی‌دهد.
+  </div>
+
+  <section class="cards" id="dashboard">
+    <div class="card">
+      <p>ارزش دارایی شما</p>
+      <h2 id="assetValue">۱۹٬۶۲۵٬۰۰۰ تومان</h2>
+    </div>
+    <div class="card">
+      <p>موجودی طلا</p>
+      <h2 id="goldBalance">۲.۵ گرم</h2>
+    </div>
+    <div class="card">
+      <p>کیف پول</p>
+      <h2 id="cashBalance">۵۰٬۰۰۰٬۰۰۰ تومان</h2>
+    </div>
+  </section>
+
+  <section class="card" id="chart">
+    <h2>قیمت طلای ۱۸ عیار</h2>
+    <h1 id="goldPrice">۷٬۸۵۰٬۰۰۰ تومان</h1>
+    <canvas id="priceChart"></canvas>
+  </section>
+
+  <section class="card" id="trade">
+    <h2>خرید و فروش طلا</h2>
+
+    <div class="tabs">
+      <button onclick="setMode('buy')" id="buyTab" class="active">خرید</button>
+      <button onclick="setMode('sell')" id="sellTab">فروش</button>
+    </div>
+
+    <label>مقدار طلا (گرم)</label>
+    <input id="amount" type="number" value="0.1" min="0.001" step="0.001">
+
+    <p>قیمت هر گرم: <strong id="unitPrice"></strong></p>
+    <p>مبلغ کل: <strong id="totalPrice"></strong></p>
+
+    <button class="main-btn" onclick="trade()" id="tradeBtn">
+      خرید آزمایشی
+    </button>
+  </section>
+
+  <section class="card" id="wallet">
+    <h2>کیف پول</h2>
+    <p id="walletValue"></p>
+    <button onclick="deposit()">افزایش موجودی نمایشی</button>
+    <button onclick="resetData()">بازنشانی</button>
+  </section>
+
+  <section class="card" id="history">
+    <h2>تاریخچه معاملات</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>نوع</th>
+          <th>مقدار</th>
+          <th>مبلغ</th>
+          <th>زمان</th>
+        </tr>
+      </thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card" id="admin">
+    <h2>پنل مدیریت نمایشی</h2>
+    <label>قیمت هر گرم طلا</label>
+    <input id="adminPrice" type="number">
+    <button onclick="changePrice()">ثبت قیمت</button>
+  </section>
+</main>
+
+<footer>
+  © گنجینه | نسخه آزمایشی
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
