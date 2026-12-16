@@ -7,16 +7,14 @@ const defaults = {
   history: []
 };
 
-let state;
+let state = {
+  gold: 0.9,
+  cash: 1715200,
+  price: 24795687,
+  history: []
+};
 
-try {
-  state = {
-    ...defaults,
-    ...JSON.parse(localStorage.getItem("ganjineh") || "{}")
-  };
-} catch {
-  state = { ...defaults };
-}
+localStorage.setItem("ganjineh", JSON.stringify(state));
 
 let mode = "buy";
 
